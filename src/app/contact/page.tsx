@@ -11,13 +11,18 @@ export default function ContactPage() {
     const [formState, setFormState] = useState({
         name: '',
         email: '',
-        message: ''
+        message: '',
+        website: '' // Honeypot field against spam bots
     });
-    const [status, setStatus] = useState({ loading: false, success: false, error: false });
+    const [status, setStatus] = useState<{ loading: boolean; success: boolean; error: string | null }>({
+        loading: false,
+        success: false,
+        error: null
+    });
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        setStatus({ loading: true, success: false, error: false });
+        setStatus({ loading: true, success: false, error: null });
 
         try {
             const response = await fetch('/api/contact', {
@@ -28,16 +33,26 @@ export default function ContactPage() {
                 body: JSON.stringify(formState),
             });
 
+            const data = await response.json().catch(() => null);
+
             if (response.ok) {
-                setStatus({ loading: false, success: true, error: false });
-                setFormState({ name: '', email: '', message: '' });
+                setStatus({ loading: false, success: true, error: null });
+                setFormState({ name: '', email: '', message: '', website: '' });
                 setTimeout(() => setStatus(prev => ({ ...prev, success: false })), 5000);
             } else {
-                setStatus({ loading: false, success: false, error: true });
+                setStatus({
+                    loading: false,
+                    success: false,
+                    error: data?.error || "Une erreur est survenue lors de l'envoi. Veuillez réessayer plus tard ou m'envoyer un email à vision.production34000@gmail.com."
+                });
             }
         } catch (error) {
             console.error('Submit error:', error);
-            setStatus({ loading: false, success: false, error: true });
+            setStatus({
+                loading: false,
+                success: false,
+                error: "Une erreur est survenue lors de l'envoi. Veuillez réessayer plus tard ou m'envoyer un email à vision.production34000@gmail.com."
+            });
         }
     };
 
@@ -152,12 +167,27 @@ export default function ContactPage() {
 
                         {/* Form */}
                         <form onSubmit={handleSubmit} className="space-y-8">
+                            {/* Honeypot anti-spam (hidden from real users) */}
+                            <div className="sr-only" aria-hidden="true">
+                                <label htmlFor="website">Site web</label>
+                                <input
+                                    type="text"
+                                    id="website"
+                                    name="website"
+                                    tabIndex={-1}
+                                    autoComplete="off"
+                                    value={formState.website}
+                                    onChange={(e) => setFormState({ ...formState, website: e.target.value })}
+                                />
+                            </div>
+
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                                 <div className="space-y-2">
                                     <label htmlFor="name" className="text-xs font-bold text-neutral-500 uppercase tracking-widest ml-1">Nom</label>
                                     <input
                                         type="text"
                                         id="name"
+                                        maxLength={120}
                                         value={formState.name}
                                         onChange={(e) => setFormState({ ...formState, name: e.target.value })}
                                         className="w-full bg-transparent border-b border-white/20 py-3 text-lg text-white focus:outline-none focus:border-[#E3D5CA] transition-colors placeholder:text-neutral-600"
@@ -170,6 +200,7 @@ export default function ContactPage() {
                                     <input
                                         type="email"
                                         id="email"
+                                        maxLength={254}
                                         value={formState.email}
                                         onChange={(e) => setFormState({ ...formState, email: e.target.value })}
                                         className="w-full bg-transparent border-b border-white/20 py-3 text-lg text-white focus:outline-none focus:border-[#E3D5CA] transition-colors placeholder:text-neutral-600"
@@ -183,6 +214,8 @@ export default function ContactPage() {
                                 <label htmlFor="message" className="text-xs font-bold text-neutral-500 uppercase tracking-widest ml-1">Message</label>
                                 <textarea
                                     id="message"
+                                    minLength={5}
+                                    maxLength={5000}
                                     value={formState.message}
                                     onChange={(e) => setFormState({ ...formState, message: e.target.value })}
                                     rows={4}
@@ -209,7 +242,7 @@ export default function ContactPage() {
                                 )}
                                 {status.error && (
                                     <div className="text-red-500 font-medium bg-red-500/10 p-4 rounded-xl border border-red-500/20">
-                                        Une erreur est survenue lors de l'envoi. Veuillez réessayer plus tard ou m'envoyer un email à vision.production34000@gmail.com.
+                                        {status.error}
                                     </div>
                                 )}
                             </div>

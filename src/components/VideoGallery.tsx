@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Play } from 'lucide-react';
 import { projects } from '@/data/projects';
+import ProjectThumbnail from '@/components/ProjectThumbnail';
 
 export default function VideoGallery() {
     const [selectedId, setSelectedId] = useState<number | null>(null);
@@ -48,10 +49,11 @@ export default function VideoGallery() {
                             >
                                 {/* Background Image */}
                                 <div className={`absolute inset-0 bg-neutral-900`}>
-                                    <img
+                                    <ProjectThumbnail
                                         src={project.image}
                                         alt={project.title}
-                                        className={`w-full h-full ${project.fit || 'object-cover'} transition-transform duration-700 group-hover:scale-110`}
+                                        className={`${project.fit || 'object-cover'} transition-transform duration-700 group-hover:scale-110`}
+                                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                                     />
                                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
                                 </div>

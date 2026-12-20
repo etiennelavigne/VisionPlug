@@ -101,6 +101,8 @@ export default function PhotoCarousel() {
                                 src={photo.src}
                                 alt={`Photo ${index}`}
                                 fill
+                                sizes={`(max-width: 768px) ${Math.round(photo.width * 0.66)}px, ${photo.width}px`}
+                                quality={80}
                                 className="object-cover"
                                 draggable={false}
                             />

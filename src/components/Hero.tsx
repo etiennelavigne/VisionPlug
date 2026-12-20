@@ -1,8 +1,9 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Video, Camera, Plane, Sparkles } from 'lucide-react';
+import { Video, Camera, Plane, Sparkles, ArrowRight } from 'lucide-react';
 import Image from 'next/image';
+import Link from 'next/link';
 
 export default function Hero() {
   return (
@@ -18,8 +19,8 @@ export default function Hero() {
             fill
             className="object-cover"
             priority
-            quality={90}
-            sizes="(max-width: 768px) 200vw, 100vw"
+            quality={85}
+            sizes="100vw"
           />
           {/* Dark Overlay for readability */}
           <div className="absolute inset-0 bg-black/50 mix-blend-multiply" />
@@ -62,6 +63,22 @@ export default function Hero() {
                 De la conception à la réalisation, nous créons des visuels qui marquent les esprits.
                 Laissez votre identité s'exprimer.
               </p>
+
+              <div className="flex flex-wrap items-center gap-3 mt-6">
+                <Link
+                  href="/contact"
+                  className="group bg-[#E3D5CA] text-neutral-950 px-6 py-3 rounded-full text-sm font-semibold hover:bg-white hover:scale-105 transition-all duration-300 inline-flex items-center gap-2 shadow-[0_0_20px_rgba(227,213,202,0.25)]"
+                >
+                  <span>Discuter de votre projet</span>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </Link>
+                <Link
+                  href="/projets"
+                  className="bg-white/5 backdrop-blur-sm text-white px-6 py-3 rounded-full text-sm font-medium border border-white/20 hover:bg-white/10 hover:border-white/50 transition-all duration-300"
+                >
+                  Voir les réalisations
+                </Link>
+              </div>
             </motion.div>
           </div>
         </div>

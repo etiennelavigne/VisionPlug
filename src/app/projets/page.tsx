@@ -2,8 +2,10 @@
 
 import { useState } from 'react';
 import Navbar from '@/components/Navbar';
+import CallToAction from '@/components/CallToAction';
 import Footer from '@/components/Footer';
 import { projects } from '@/data/projects';
+import ProjectThumbnail from '@/components/ProjectThumbnail';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Play } from 'lucide-react';
 
@@ -59,7 +61,7 @@ export default function ProjectsPage() {
                     {mainProjects.length > 0 && (
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                             <AnimatePresence mode="popLayout">
-                                {mainProjects.map((project) => (
+                                {mainProjects.map((project, index) => (
                                     <motion.div
                                         key={project.id}
                                         layout
@@ -72,10 +74,12 @@ export default function ProjectsPage() {
                                     >
                                         {/* Image */}
                                         <div className="absolute inset-0">
-                                            <img
+                                            <ProjectThumbnail
                                                 src={project.image}
                                                 alt={project.title}
-                                                className={`w-full h-full object-cover transition-transform duration-700 group-hover:scale-110`}
+                                                priority={index < 3}
+                                                sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                                                className="object-cover transition-transform duration-700 group-hover:scale-110"
                                             />
                                             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-80 group-hover:opacity-60 transition-opacity" />
                                         </div>
@@ -130,10 +134,11 @@ export default function ProjectsPage() {
                                         >
                                             {/* Image */}
                                             <div className="absolute inset-0">
-                                                <img
+                                                <ProjectThumbnail
                                                     src={project.image}
                                                     alt={project.title}
-                                                    className={`w-full h-full object-cover transition-transform duration-700 group-hover:scale-110`}
+                                                    sizes="(max-width: 768px) 50vw, (max-width: 1280px) 33vw, 25vw"
+                                                    className="object-cover transition-transform duration-700 group-hover:scale-110"
                                                 />
                                                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-80 group-hover:opacity-60 transition-opacity" />
                                             </div>
@@ -165,6 +170,7 @@ export default function ProjectsPage() {
                 </div>
             </section>
 
+            <CallToAction />
             <Footer />
 
             {/* Lightbox / Modal */}
