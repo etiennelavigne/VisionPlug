@@ -1,5 +1,13 @@
 export const projects = [
     {
+        id: 26,
+        title: "Aftermovie d'évènement",
+        category: "Event",
+        videoId: "BK5MN1pHYJQ",
+        image: "/vignette-aftermovie-evenement.jpg",
+        fit: "object-cover"
+    },
+    {
         id: 12,
         title: "Aftermovie",
         category: "Event",
@@ -40,27 +48,11 @@ export const projects = [
         fit: "object-cover"
     },
     {
-        id: 9,
-        title: "Ecosse",
-        category: "Voyage",
-        videoId: "TAwPWpWsLFE",
-        image: "/vignette-ecosse.jpg",
-        fit: "object-cover"
-    },
-    {
         id: 23,
         title: "Reportage Terrain",
         category: "Documentaire",
         videoId: "JkGl3W3y-Mo",
         image: "https://img.youtube.com/vi/JkGl3W3y-Mo/maxresdefault.jpg",
-        fit: "object-cover"
-    },
-    {
-        id: 16,
-        title: "Teaser d'évènement",
-        category: "Event",
-        videoId: "pG9w9bqX_QY",
-        image: "https://img.youtube.com/vi/pG9w9bqX_QY/maxresdefault.jpg",
         fit: "object-cover"
     },
     {
@@ -80,27 +72,11 @@ export const projects = [
         fit: "object-cover"
     },
     {
-        id: 10,
-        title: "Irlande du Nord",
-        category: "Voyage",
-        videoId: "TqgqQopESpE",
-        image: "/vignette-irlande.jpg",
-        fit: "object-cover"
-    },
-    {
         id: 3,
         title: "Kinésithérapeute",
         category: "Commercial",
         videoId: "HlnicLFmTdE",
         image: "/vignette-kine-2.jpg"
-    },
-    {
-        id: 18,
-        title: "Reportage terrain",
-        category: "Documentaire",
-        videoId: "9N1dojylH2Y",
-        image: "/vignette-admr.jpg",
-        fit: "object-cover"
     },
     {
         id: 24,
