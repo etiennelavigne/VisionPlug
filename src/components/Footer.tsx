@@ -1,4 +1,4 @@
-import { Mail, Instagram, Linkedin } from 'lucide-react';
+import { Mail, Phone, Instagram, Linkedin } from 'lucide-react';
 
 export default function Footer() {
     return (
@@ -9,6 +9,9 @@ export default function Footer() {
                 </div>
 
                 <div className="flex flex-wrap justify-center gap-3">
+                    <a href="tel:+33638183727" className="px-5 py-2 rounded-full bg-white/5 border border-white/10 hover:bg-[#E3D5CA] hover:text-neutral-950 hover:border-[#E3D5CA] transition-all duration-300 flex items-center gap-2 group text-xs font-medium tracking-wider">
+                        <Phone size={14} /> <span>+33 6 38 18 37 27</span>
+                    </a>
                     <a href="mailto:vision.production34000@gmail.com" className="px-5 py-2 rounded-full bg-white/5 border border-white/10 hover:bg-[#E3D5CA] hover:text-neutral-950 hover:border-[#E3D5CA] transition-all duration-300 flex items-center gap-2 group text-xs font-medium uppercase tracking-wider">
                         <Mail size={14} /> <span>Email</span>
                     </a>

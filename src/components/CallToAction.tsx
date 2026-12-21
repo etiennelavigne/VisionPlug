@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { ArrowRight, Mail } from 'lucide-react';
+import { ArrowRight, Mail, Phone } from 'lucide-react';
 
 export default function CallToAction() {
     return (
@@ -52,6 +52,14 @@ export default function CallToAction() {
                                 <span>Envoyer un email</span>
                             </a>
                         </div>
+
+                        <a
+                            href="tel:+33638183727"
+                            className="mt-6 inline-flex items-center gap-2 text-sm text-neutral-400 hover:text-[#E3D5CA] transition-colors"
+                        >
+                            <Phone className="w-4 h-4 text-[#E3D5CA]" />
+                            <span>+33 6 38 18 37 27</span>
+                        </a>
                     </div>
                 </motion.div>
             </div>

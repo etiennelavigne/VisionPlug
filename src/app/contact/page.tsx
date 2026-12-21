@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { motion } from 'framer-motion';
-import { Mail, Instagram, Linkedin, Send, ArrowDownRight } from 'lucide-react';
+import { Mail, Phone, Instagram, Linkedin, Send, ArrowDownRight } from 'lucide-react';
 import Image from 'next/image';
 
 export default function ContactPage() {
@@ -43,7 +43,7 @@ export default function ContactPage() {
                 setStatus({
                     loading: false,
                     success: false,
-                    error: data?.error || "Une erreur est survenue lors de l'envoi. Veuillez réessayer plus tard ou m'envoyer un email à vision.production34000@gmail.com."
+                    error: data?.error || "Une erreur est survenue lors de l'envoi. Veuillez réessayer plus tard ou me contacter par email à vision.production34000@gmail.com ou au +33 6 38 18 37 27."
                 });
             }
         } catch (error) {
@@ -51,7 +51,7 @@ export default function ContactPage() {
             setStatus({
                 loading: false,
                 success: false,
-                error: "Une erreur est survenue lors de l'envoi. Veuillez réessayer plus tard ou m'envoyer un email à vision.production34000@gmail.com."
+                error: "Une erreur est survenue lors de l'envoi. Veuillez réessayer plus tard ou me contacter par email à vision.production34000@gmail.com ou au +33 6 38 18 37 27."
             });
         }
     };
@@ -154,6 +154,9 @@ export default function ContactPage() {
 
                         {/* Social Links */}
                         <div className="flex flex-wrap gap-4">
+                            <a href="tel:+33638183727" className="px-6 py-3 rounded-full bg-white/5 border border-white/10 hover:bg-[#E3D5CA] hover:text-neutral-950 hover:border-[#E3D5CA] transition-all duration-300 flex items-center gap-2 group text-sm font-medium">
+                                <Phone size={16} /> <span>+33 6 38 18 37 27</span>
+                            </a>
                             <a href="mailto:vision.production34000@gmail.com" className="px-6 py-3 rounded-full bg-white/5 border border-white/10 hover:bg-[#E3D5CA] hover:text-neutral-950 hover:border-[#E3D5CA] transition-all duration-300 flex items-center gap-2 group text-sm font-medium">
                                 <Mail size={16} /> <span>Email</span>
                             </a>
