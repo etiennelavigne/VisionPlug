@@ -25,7 +25,7 @@ const EXTRA_CORPORATE_VIDEO: FeaturedVideo = {
     videoId: 'rGdYV0-xYew',
     image: 'https://img.youtube.com/vi/rGdYV0-xYew/maxresdefault.jpg',
 };
-const LAST_PROJECT_ID = 3; // Kinésithérapeute (toujours en dernier)
+const FEATURED_AFTER_EXTRA_IDS = [1, 3]; // Basketball, Kinésithérapeute (toujours en dernier)
 
 const BENEFITS = [
     {
@@ -151,7 +151,7 @@ export default function FilmEntrepriseLanding() {
             (p): p is (typeof projects)[number] => Boolean(p)
         ),
         EXTRA_CORPORATE_VIDEO,
-        ...[projects.find((p) => p.id === LAST_PROJECT_ID)].filter(
+        ...FEATURED_AFTER_EXTRA_IDS.map((id) => projects.find((p) => p.id === id)).filter(
             (p): p is (typeof projects)[number] => Boolean(p)
         ),
     ];
@@ -367,42 +367,51 @@ export default function FilmEntrepriseLanding() {
                         DES FILMS QUI TRAVAILLENT POUR VOUS
                     </h2>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                        {featuredProjects.map((project, index) => (
-                            <motion.button
-                                key={project.id}
-                                type="button"
-                                initial={{ opacity: 0, y: 18 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true, amount: 0.2 }}
-                                transition={{ duration: 0.45, delay: index * 0.08 }}
-                                onClick={() => setActiveVideoId(project.videoId)}
-                                className="group relative aspect-[16/10] rounded-2xl overflow-hidden cursor-pointer border border-white/10 bg-neutral-900 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E3D5CA]"
-                            >
-                                <ProjectThumbnail
-                                    src={project.image}
-                                    alt={project.title}
-                                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                                />
-                                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-black/10" />
+                    <div className="grid grid-cols-1 md:grid-cols-6 gap-6">
+                        {featuredProjects.map((project, index) => {
+                            const isWideCard = index < 4;
+                            return (
+                                <motion.button
+                                    key={project.id}
+                                    type="button"
+                                    initial={{ opacity: 0, y: 18 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
+                                    viewport={{ once: true, amount: 0.2 }}
+                                    transition={{ duration: 0.45, delay: index * 0.08 }}
+                                    onClick={() => setActiveVideoId(project.videoId)}
+                                    className={`group relative aspect-[16/10] rounded-2xl overflow-hidden cursor-pointer border border-white/10 bg-neutral-900 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E3D5CA] ${
+                                        isWideCard ? 'md:col-span-3' : 'md:col-span-2'
+                                    }`}
+                                >
+                                    <ProjectThumbnail
+                                        src={project.image}
+                                        alt={project.title}
+                                        sizes={
+                                            isWideCard
+                                                ? '(max-width: 768px) 100vw, 50vw'
+                                                : '(max-width: 768px) 100vw, 33vw'
+                                        }
+                                        className="object-cover transition-transform duration-700 group-hover:scale-105"
+                                    />
+                                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-black/10" />
 
-                                {/* Top-right play badge */}
-                                <span className="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-white/15 backdrop-blur-md border border-white/30 flex items-center justify-center group-hover:bg-[#E3D5CA] group-hover:border-[#E3D5CA] transition-colors">
-                                    <Play className="w-3.5 h-3.5 text-white fill-white ml-0.5 group-hover:text-neutral-950 group-hover:fill-neutral-950 transition-colors" />
-                                </span>
-
-                                {/* Bottom overlay */}
-                                <div className="absolute bottom-0 inset-x-0 p-5">
-                                    <span className="block text-[10px] font-mono uppercase tracking-[0.2em] text-[#E3D5CA]/90 mb-1">
-                                        {project.category}
+                                    {/* Top-right play badge */}
+                                    <span className="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-white/15 backdrop-blur-md border border-white/30 flex items-center justify-center group-hover:bg-[#E3D5CA] group-hover:border-[#E3D5CA] transition-colors">
+                                        <Play className="w-3.5 h-3.5 text-white fill-white ml-0.5 group-hover:text-neutral-950 group-hover:fill-neutral-950 transition-colors" />
                                     </span>
-                                    <h3 className="text-lg font-bold text-white leading-tight group-hover:text-[#E3D5CA] transition-colors">
-                                        {project.title}
-                                    </h3>
-                                </div>
-                            </motion.button>
-                        ))}
+
+                                    {/* Bottom overlay */}
+                                    <div className="absolute bottom-0 inset-x-0 p-5">
+                                        <span className="block text-[10px] font-mono uppercase tracking-[0.2em] text-[#E3D5CA]/90 mb-1">
+                                            {project.category}
+                                        </span>
+                                        <h3 className="text-lg font-bold text-white leading-tight group-hover:text-[#E3D5CA] transition-colors">
+                                            {project.title}
+                                        </h3>
+                                    </div>
+                                </motion.button>
+                            );
+                        })}
                     </div>
                 </div>
             </section>

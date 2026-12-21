@@ -93,6 +93,8 @@ export async function POST(request: Request) {
             phone,
             videoType,
             desiredDate,
+            location,
+            attendees,
             budget,
             source,
         } = body as Record<string, unknown>;
@@ -124,6 +126,8 @@ export async function POST(request: Request) {
         const cleanPhone = cleanOptionalField(phone);
         const cleanVideoType = cleanOptionalField(videoType);
         const cleanDesiredDate = cleanOptionalField(desiredDate);
+        const cleanLocation = cleanOptionalField(location);
+        const cleanAttendees = cleanOptionalField(attendees);
         const cleanBudget = cleanOptionalField(budget);
         const cleanSource = cleanOptionalField(source);
 
@@ -177,10 +181,12 @@ export async function POST(request: Request) {
             { label: 'Nom', value: cleanName },
             { label: 'Email', value: cleanEmail },
         ];
-        if (cleanCompany) details.push({ label: 'Entreprise', value: cleanCompany });
+        if (cleanCompany) details.push({ label: 'Entreprise / Organisation', value: cleanCompany });
         if (cleanPhone) details.push({ label: 'Téléphone', value: cleanPhone });
-        if (cleanVideoType) details.push({ label: 'Type de vidéo', value: cleanVideoType });
+        if (cleanVideoType) details.push({ label: 'Type de projet', value: cleanVideoType });
         if (cleanDesiredDate) details.push({ label: 'Date souhaitée', value: cleanDesiredDate });
+        if (cleanLocation) details.push({ label: 'Lieu', value: cleanLocation });
+        if (cleanAttendees) details.push({ label: 'Nombre de participants', value: cleanAttendees });
         if (cleanBudget) details.push({ label: 'Budget approximatif', value: cleanBudget });
         if (cleanSource) details.push({ label: 'Source', value: cleanSource });
 
