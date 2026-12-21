@@ -4,6 +4,7 @@ import nodemailer from 'nodemailer';
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const MAX_NAME_LENGTH = 120;
 const MAX_EMAIL_LENGTH = 254;
+const MAX_OPTIONAL_FIELD_LENGTH = 160;
 const MIN_MESSAGE_LENGTH = 5;
 const MAX_MESSAGE_LENGTH = 5000;
 
@@ -22,6 +23,11 @@ function escapeHtml(value: string): string {
 
 function stripHeaderBreaks(value: string): string {
     return value.replace(/[\r\n]+/g, ' ').trim();
+}
+
+function cleanOptionalField(value: unknown): string {
+    if (typeof value !== 'string') return '';
+    return stripHeaderBreaks(value).slice(0, MAX_OPTIONAL_FIELD_LENGTH);
 }
 
 function getClientIp(request: Request): string {
@@ -46,7 +52,6 @@ function isRateLimited(ip: string): boolean {
     recent.push(now);
     rateLimitStore.set(ip, recent);
 
-    // Prevent unbounded growth of the in-memory store
     if (rateLimitStore.size > 1000) {
         for (const [key, timestamps] of rateLimitStore.entries()) {
             const active = timestamps.filter((t) => now - t < RATE_LIMIT_WINDOW_MS);
@@ -79,7 +84,18 @@ export async function POST(request: Request) {
             );
         }
 
-        const { name, email, message, website } = body as Record<string, unknown>;
+        const {
+            name,
+            email,
+            message,
+            website,
+            company,
+            phone,
+            videoType,
+            desiredDate,
+            budget,
+            source,
+        } = body as Record<string, unknown>;
 
         // Honeypot check: bots often fill hidden fields
         if (typeof website === 'string' && website.trim().length > 0) {
@@ -95,7 +111,7 @@ export async function POST(request: Request) {
             typeof message !== 'string'
         ) {
             return NextResponse.json(
-                { error: 'Tous les champs sont requis.' },
+                { error: 'Tous les champs obligatoires sont requis.' },
                 { status: 400 }
             );
         }
@@ -104,9 +120,16 @@ export async function POST(request: Request) {
         const cleanEmail = stripHeaderBreaks(email);
         const cleanMessage = message.trim();
 
+        const cleanCompany = cleanOptionalField(company);
+        const cleanPhone = cleanOptionalField(phone);
+        const cleanVideoType = cleanOptionalField(videoType);
+        const cleanDesiredDate = cleanOptionalField(desiredDate);
+        const cleanBudget = cleanOptionalField(budget);
+        const cleanSource = cleanOptionalField(source);
+
         if (!cleanName || !cleanEmail || !cleanMessage) {
             return NextResponse.json(
-                { error: 'Tous les champs sont requis.' },
+                { error: 'Tous les champs obligatoires sont requis.' },
                 { status: 400 }
             );
         }
@@ -150,24 +173,39 @@ export async function POST(request: Request) {
             },
         });
 
-        const safeNameHtml = escapeHtml(cleanName);
-        const safeEmailHtml = escapeHtml(cleanEmail);
-        const safeMessageHtml = escapeHtml(cleanMessage);
+        const details: Array<{ label: string; value: string }> = [
+            { label: 'Nom', value: cleanName },
+            { label: 'Email', value: cleanEmail },
+        ];
+        if (cleanCompany) details.push({ label: 'Entreprise', value: cleanCompany });
+        if (cleanPhone) details.push({ label: 'Téléphone', value: cleanPhone });
+        if (cleanVideoType) details.push({ label: 'Type de vidéo', value: cleanVideoType });
+        if (cleanDesiredDate) details.push({ label: 'Date souhaitée', value: cleanDesiredDate });
+        if (cleanBudget) details.push({ label: 'Budget approximatif', value: cleanBudget });
+        if (cleanSource) details.push({ label: 'Source', value: cleanSource });
+
+        const textDetails = details.map((d) => `${d.label}: ${d.value}`).join('\n');
+        const htmlDetails = details
+            .map((d) => `<p><strong>${escapeHtml(d.label)}:</strong> ${escapeHtml(d.value)}</p>`)
+            .join('\n');
+
+        const subjectPrefix = cleanSource
+            ? `Nouvelle demande (${cleanSource})`
+            : 'Nouveau message';
 
         const mailOptions = {
             from: process.env.SMTP_USER,
             to: process.env.CONTACT_EMAIL_TO || process.env.SMTP_USER,
             replyTo: cleanEmail,
-            subject: `Nouveau message de ${cleanName} (Vision Plug Contact)`,
-            text: `Nom: ${cleanName}\nEmail: ${cleanEmail}\n\nMessage:\n${cleanMessage}`,
+            subject: `${subjectPrefix} de ${cleanName} (Vision Plug)`,
+            text: `${textDetails}\n\nMessage:\n${cleanMessage}`,
             html: `
                 <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-                    <h2 style="color: #333;">Nouveau message depuis le formulaire de contact</h2>
-                    <p><strong>Nom:</strong> ${safeNameHtml}</p>
-                    <p><strong>Email:</strong> ${safeEmailHtml}</p>
+                    <h2 style="color: #333;">${escapeHtml(subjectPrefix)} — Vision Plug</h2>
+                    ${htmlDetails}
                     <hr />
                     <h3>Message:</h3>
-                    <p style="white-space: pre-wrap;">${safeMessageHtml}</p>
+                    <p style="white-space: pre-wrap;">${escapeHtml(cleanMessage)}</p>
                 </div>
             `,
         };
