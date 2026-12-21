@@ -17,15 +17,25 @@ interface FeaturedVideo {
     image: string;
 }
 
-const FEATURED_BEFORE_EXTRA_IDS = [13, 14, 11, 23]; // Film d'entreprise, Présentation Solution digitale, Bâtiment d'Entreprise, Reportage Terrain
-const EXTRA_CORPORATE_VIDEO: FeaturedVideo = {
-    id: 'synox-interview',
-    title: 'Interview métier',
-    category: 'Interview',
-    videoId: 'rGdYV0-xYew',
-    image: 'https://img.youtube.com/vi/rGdYV0-xYew/maxresdefault.jpg',
-};
-const FEATURED_AFTER_EXTRA_IDS = [1, 3]; // Basketball, Kinésithérapeute (toujours en dernier)
+const FEATURED_TOP_IDS = [14, 1]; // Présentation Solution digitale, Basketball (2 grandes cartes en haut)
+const FEATURED_MIDDLE_IDS = [13, 11, 23]; // Film d'entreprise, Bâtiment d'Entreprise, Reportage Terrain
+const EXTRA_CORPORATE_VIDEOS: FeaturedVideo[] = [
+    {
+        id: 'synox-interview',
+        title: 'Interview métier',
+        category: 'Interview',
+        videoId: 'rGdYV0-xYew',
+        image: 'https://img.youtube.com/vi/rGdYV0-xYew/maxresdefault.jpg',
+    },
+    {
+        id: 'demo-pilotage-energetique',
+        title: 'Démo pilotage énergétique',
+        category: 'Commercial',
+        videoId: 'C1_pT62PwM0',
+        image: 'https://i.ytimg.com/vi/C1_pT62PwM0/maxres2.jpg',
+    },
+];
+const LAST_PROJECT_ID = 3; // Kinésithérapeute (toujours en dernier)
 
 const BENEFITS = [
     {
@@ -147,11 +157,14 @@ export default function FilmEntrepriseLanding() {
     });
 
     const featuredProjects: FeaturedVideo[] = [
-        ...FEATURED_BEFORE_EXTRA_IDS.map((id) => projects.find((p) => p.id === id)).filter(
+        ...FEATURED_TOP_IDS.map((id) => projects.find((p) => p.id === id)).filter(
             (p): p is (typeof projects)[number] => Boolean(p)
         ),
-        EXTRA_CORPORATE_VIDEO,
-        ...FEATURED_AFTER_EXTRA_IDS.map((id) => projects.find((p) => p.id === id)).filter(
+        ...FEATURED_MIDDLE_IDS.map((id) => projects.find((p) => p.id === id)).filter(
+            (p): p is (typeof projects)[number] => Boolean(p)
+        ),
+        ...EXTRA_CORPORATE_VIDEOS,
+        ...[projects.find((p) => p.id === LAST_PROJECT_ID)].filter(
             (p): p is (typeof projects)[number] => Boolean(p)
         ),
     ];
@@ -237,7 +250,7 @@ export default function FilmEntrepriseLanding() {
         >
             {/* Minimal Landing Header */}
             <header className="absolute top-0 inset-x-0 z-40">
-                <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+                <div className="max-w-7xl mx-auto px-6 md:px-10 py-4 flex items-center justify-between">
                     <a href="#top" className="relative block w-16 h-16 md:w-20 md:h-20 shrink-0">
                         <Image
                             src="/logo-white.png"
@@ -274,7 +287,7 @@ export default function FilmEntrepriseLanding() {
             </header>
 
             {/* Hero Section */}
-            <section className="relative min-h-[78vh] md:min-h-[86vh] flex items-center overflow-hidden">
+            <section className="relative min-h-[82vh] md:min-h-[90vh] flex items-center overflow-hidden">
                 {/* Background photo */}
                 <div className="absolute inset-0 z-0">
                     <Image
@@ -291,7 +304,7 @@ export default function FilmEntrepriseLanding() {
                     <div className="absolute inset-0 bg-gradient-to-t from-[#080808] via-transparent to-[#080808]/55" />
                 </div>
 
-                <div className="relative z-10 max-w-6xl mx-auto w-full px-6 pt-32 pb-20 md:pt-40 md:pb-24">
+                <div className="relative z-10 max-w-7xl mx-auto w-full px-6 md:px-10 pt-32 pb-20 md:pt-40 md:pb-24">
                     <div className="grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
                         {/* Left copy */}
                         <motion.div
@@ -359,7 +372,7 @@ export default function FilmEntrepriseLanding() {
 
             {/* Réalisations */}
             <section id="realisations" className="scroll-mt-20 py-20 md:py-24">
-                <div className="max-w-6xl mx-auto px-6">
+                <div className="max-w-7xl mx-auto px-6 md:px-10">
                     <p className="text-[10px] font-mono uppercase tracking-[0.22em] text-[#E3D5CA]/80 mb-2">
                         RÉALISATIONS
                     </p>
@@ -369,7 +382,7 @@ export default function FilmEntrepriseLanding() {
 
                     <div className="grid grid-cols-1 md:grid-cols-6 gap-6">
                         {featuredProjects.map((project, index) => {
-                            const isWideCard = index < 4;
+                            const isFeaturedTop = index < 2;
                             return (
                                 <motion.button
                                     key={project.id}
@@ -377,17 +390,17 @@ export default function FilmEntrepriseLanding() {
                                     initial={{ opacity: 0, y: 18 }}
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true, amount: 0.2 }}
-                                    transition={{ duration: 0.45, delay: index * 0.08 }}
+                                    transition={{ duration: 0.45, delay: index * 0.06 }}
                                     onClick={() => setActiveVideoId(project.videoId)}
                                     className={`group relative aspect-[16/10] rounded-2xl overflow-hidden cursor-pointer border border-white/10 bg-neutral-900 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E3D5CA] ${
-                                        isWideCard ? 'md:col-span-3' : 'md:col-span-2'
+                                        isFeaturedTop ? 'md:col-span-3' : 'md:col-span-2'
                                     }`}
                                 >
                                     <ProjectThumbnail
                                         src={project.image}
                                         alt={project.title}
                                         sizes={
-                                            isWideCard
+                                            isFeaturedTop
                                                 ? '(max-width: 768px) 100vw, 50vw'
                                                 : '(max-width: 768px) 100vw, 33vw'
                                         }
@@ -396,16 +409,32 @@ export default function FilmEntrepriseLanding() {
                                     <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-black/10" />
 
                                     {/* Top-right play badge */}
-                                    <span className="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-white/15 backdrop-blur-md border border-white/30 flex items-center justify-center group-hover:bg-[#E3D5CA] group-hover:border-[#E3D5CA] transition-colors">
-                                        <Play className="w-3.5 h-3.5 text-white fill-white ml-0.5 group-hover:text-neutral-950 group-hover:fill-neutral-950 transition-colors" />
+                                    <span
+                                        className={`absolute top-3.5 right-3.5 rounded-full bg-white/15 backdrop-blur-md border border-white/30 flex items-center justify-center group-hover:bg-[#E3D5CA] group-hover:border-[#E3D5CA] transition-colors ${
+                                            isFeaturedTop ? 'w-10 h-10' : 'w-8 h-8'
+                                        }`}
+                                    >
+                                        <Play
+                                            className={`text-white fill-white ml-0.5 group-hover:text-neutral-950 group-hover:fill-neutral-950 transition-colors ${
+                                                isFeaturedTop ? 'w-4 h-4' : 'w-3 h-3'
+                                            }`}
+                                        />
                                     </span>
 
                                     {/* Bottom overlay */}
-                                    <div className="absolute bottom-0 inset-x-0 p-5">
+                                    <div
+                                        className={`absolute bottom-0 inset-x-0 ${
+                                            isFeaturedTop ? 'p-6' : 'p-4'
+                                        }`}
+                                    >
                                         <span className="block text-[10px] font-mono uppercase tracking-[0.2em] text-[#E3D5CA]/90 mb-1">
                                             {project.category}
                                         </span>
-                                        <h3 className="text-lg font-bold text-white leading-tight group-hover:text-[#E3D5CA] transition-colors">
+                                        <h3
+                                            className={`font-bold text-white leading-tight group-hover:text-[#E3D5CA] transition-colors ${
+                                                isFeaturedTop ? 'text-xl md:text-2xl' : 'text-base'
+                                            }`}
+                                        >
                                             {project.title}
                                         </h3>
                                     </div>
@@ -418,7 +447,7 @@ export default function FilmEntrepriseLanding() {
 
             {/* Benefits */}
             <section className="py-16 md:py-24">
-                <div className="max-w-6xl mx-auto px-6">
+                <div className="max-w-7xl mx-auto px-6 md:px-10">
                     <p className="text-[10px] font-mono uppercase tracking-[0.22em] text-[#E3D5CA]/80 mb-2">
                         CE QUE ÇA VOUS APPORTE
                     </p>
@@ -449,7 +478,7 @@ export default function FilmEntrepriseLanding() {
 
             {/* Process */}
             <section className="py-16 md:py-24">
-                <div className="max-w-6xl mx-auto px-6">
+                <div className="max-w-7xl mx-auto px-6 md:px-10">
                     <p className="text-[10px] font-mono uppercase tracking-[0.22em] text-[#E3D5CA]/80 mb-2">
                         COMMENT ÇA SE PASSE
                     </p>
@@ -492,7 +521,7 @@ export default function FilmEntrepriseLanding() {
 
             {/* About — Derrière la caméra */}
             <section className="py-16 md:py-24">
-                <div className="max-w-6xl mx-auto px-6">
+                <div className="max-w-7xl mx-auto px-6 md:px-10">
                     <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-14 items-center">
                         <div className="md:col-span-5">
                             <div className="relative aspect-[4/4.3] rounded-2xl overflow-hidden border border-white/10 bg-neutral-900">
@@ -536,7 +565,7 @@ export default function FilmEntrepriseLanding() {
 
             {/* FAQ */}
             <section id="faq" className="scroll-mt-20 py-16 md:py-24">
-                <div className="max-w-6xl mx-auto px-6">
+                <div className="max-w-7xl mx-auto px-6 md:px-10">
                     <p className="text-[10px] font-mono uppercase tracking-[0.22em] text-[#E3D5CA]/80 mb-2">
                         QUESTIONS FRÉQUENTES
                     </p>
@@ -591,7 +620,7 @@ export default function FilmEntrepriseLanding() {
 
             {/* Lead Capture Form Card */}
             <section id="devis" className="scroll-mt-20 py-16 md:py-24">
-                <div className="max-w-6xl mx-auto px-6">
+                <div className="max-w-7xl mx-auto px-6 md:px-10">
                     <div className="bg-[#111111] border border-white/[0.08] rounded-3xl p-7 sm:p-10 md:p-14">
                         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
                             {/* Left copy */}
@@ -824,7 +853,7 @@ export default function FilmEntrepriseLanding() {
 
             {/* Minimal Landing Footer */}
             <footer className="border-t border-white/[0.08] py-8">
-                <div className="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
+                <div className="max-w-7xl mx-auto px-6 md:px-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
                     <a href="#top" className="relative block w-12 h-12 shrink-0">
                         <Image
                             src="/logo-white.png"

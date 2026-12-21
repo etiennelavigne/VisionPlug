@@ -99,7 +99,7 @@ export const projects = [
         title: "Présentation Métier",
         category: "Réseaux-Sociaux",
         videoId: "CH6dEwTGp70",
-        image: "https://img.youtube.com/vi/CH6dEwTGp70/maxresdefault.jpg",
+        image: "https://i.ytimg.com/vi/CH6dEwTGp70/maxres3.jpg",
         fit: "object-cover"
     },
     {

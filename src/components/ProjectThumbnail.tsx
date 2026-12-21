@@ -21,10 +21,18 @@ export default function ProjectThumbnail({
     const [imgSrc, setImgSrc] = useState(src);
 
     const handleError = () => {
-        if (imgSrc.includes('img.youtube.com') && imgSrc.includes('maxresdefault.jpg')) {
+        if (imgSrc.includes('oar2.jpg')) {
+            setImgSrc(imgSrc.replace('oar2.jpg', 'maxresdefault.jpg'));
+        } else if (imgSrc.includes('maxresdefault.jpg')) {
             setImgSrc(imgSrc.replace('maxresdefault.jpg', 'hqdefault.jpg'));
         }
     };
+
+    // Pillarboxed 16:9 YouTube thumbnails (maxresdefault/hqdefault) lose sharpness if
+    // downscaled before object-cover crops them into a 9:16 vertical container.
+    const isPillarboxedYoutube =
+        (imgSrc.includes('img.youtube.com') || imgSrc.includes('i.ytimg.com')) &&
+        !imgSrc.includes('oar2.jpg');
 
     return (
         <Image
@@ -32,7 +40,8 @@ export default function ProjectThumbnail({
             alt={alt}
             fill
             sizes={sizes}
-            quality={80}
+            quality={85}
+            unoptimized={isPillarboxedYoutube}
             priority={priority}
             onError={handleError}
             className={className}

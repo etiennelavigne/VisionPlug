@@ -95,6 +95,8 @@ export async function POST(request: Request) {
             desiredDate,
             location,
             attendees,
+            networks,
+            frequency,
             budget,
             source,
         } = body as Record<string, unknown>;
@@ -128,6 +130,8 @@ export async function POST(request: Request) {
         const cleanDesiredDate = cleanOptionalField(desiredDate);
         const cleanLocation = cleanOptionalField(location);
         const cleanAttendees = cleanOptionalField(attendees);
+        const cleanNetworks = cleanOptionalField(networks);
+        const cleanFrequency = cleanOptionalField(frequency);
         const cleanBudget = cleanOptionalField(budget);
         const cleanSource = cleanOptionalField(source);
 
@@ -187,6 +191,8 @@ export async function POST(request: Request) {
         if (cleanDesiredDate) details.push({ label: 'Date souhaitée', value: cleanDesiredDate });
         if (cleanLocation) details.push({ label: 'Lieu', value: cleanLocation });
         if (cleanAttendees) details.push({ label: 'Nombre de participants', value: cleanAttendees });
+        if (cleanNetworks) details.push({ label: 'Réseaux visés', value: cleanNetworks });
+        if (cleanFrequency) details.push({ label: 'Fréquence', value: cleanFrequency });
         if (cleanBudget) details.push({ label: 'Budget approximatif', value: cleanBudget });
         if (cleanSource) details.push({ label: 'Source', value: cleanSource });
 

@@ -224,7 +224,7 @@ export default function VideoEvenementLanding() {
         >
             {/* Minimal Landing Header */}
             <header className="absolute top-0 inset-x-0 z-40">
-                <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+                <div className="max-w-7xl mx-auto px-6 md:px-10 py-4 flex items-center justify-between">
                     <a href="#top" className="relative block w-16 h-16 md:w-20 md:h-20 shrink-0">
                         <Image
                             src="/logo-white.png"
@@ -261,7 +261,7 @@ export default function VideoEvenementLanding() {
             </header>
 
             {/* Hero Section */}
-            <section className="relative min-h-[78vh] md:min-h-[86vh] flex items-center overflow-hidden">
+            <section className="relative min-h-[82vh] md:min-h-[90vh] flex items-center overflow-hidden">
                 {/* Background photo */}
                 <div className="absolute inset-0 z-0">
                     <Image
@@ -278,7 +278,7 @@ export default function VideoEvenementLanding() {
                     <div className="absolute inset-0 bg-gradient-to-t from-[#080808] via-transparent to-[#080808]/60" />
                 </div>
 
-                <div className="relative z-10 max-w-6xl mx-auto w-full px-6 pt-32 pb-20 md:pt-40 md:pb-24">
+                <div className="relative z-10 max-w-7xl mx-auto w-full px-6 md:px-10 pt-32 pb-20 md:pt-40 md:pb-24">
                     <div className="grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
                         {/* Left copy */}
                         <motion.div
@@ -348,7 +348,7 @@ export default function VideoEvenementLanding() {
 
             {/* Réalisations */}
             <section id="realisations" className="scroll-mt-20 py-20 md:py-24">
-                <div className="max-w-6xl mx-auto px-6">
+                <div className="max-w-7xl mx-auto px-6 md:px-10">
                     <p className="text-[10px] font-mono uppercase tracking-[0.22em] text-[#E3D5CA]/80 mb-2">
                         RÉALISATIONS
                     </p>
@@ -398,7 +398,7 @@ export default function VideoEvenementLanding() {
 
             {/* Benefits — 4 cards */}
             <section className="py-16 md:py-24">
-                <div className="max-w-6xl mx-auto px-6">
+                <div className="max-w-7xl mx-auto px-6 md:px-10">
                     <p className="text-[10px] font-mono uppercase tracking-[0.22em] text-[#E3D5CA]/80 mb-2">
                         POURQUOI UN AFTERMOVIE
                     </p>
@@ -429,7 +429,7 @@ export default function VideoEvenementLanding() {
 
             {/* Process */}
             <section className="py-16 md:py-24">
-                <div className="max-w-6xl mx-auto px-6">
+                <div className="max-w-7xl mx-auto px-6 md:px-10">
                     <p className="text-[10px] font-mono uppercase tracking-[0.22em] text-[#E3D5CA]/80 mb-2">
                         COMMENT ÇA SE PASSE
                     </p>
@@ -472,7 +472,7 @@ export default function VideoEvenementLanding() {
 
             {/* About — Derrière la caméra */}
             <section className="py-16 md:py-24">
-                <div className="max-w-6xl mx-auto px-6">
+                <div className="max-w-7xl mx-auto px-6 md:px-10">
                     <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-14 items-center">
                         <div className="md:col-span-5">
                             <div className="relative aspect-[4/4.3] rounded-2xl overflow-hidden border border-white/10 bg-neutral-900">
@@ -516,7 +516,7 @@ export default function VideoEvenementLanding() {
 
             {/* FAQ */}
             <section id="faq" className="scroll-mt-20 py-16 md:py-24">
-                <div className="max-w-6xl mx-auto px-6">
+                <div className="max-w-7xl mx-auto px-6 md:px-10">
                     <p className="text-[10px] font-mono uppercase tracking-[0.22em] text-[#E3D5CA]/80 mb-2">
                         QUESTIONS FRÉQUENTES
                     </p>
@@ -571,7 +571,7 @@ export default function VideoEvenementLanding() {
 
             {/* Lead Capture Form Card */}
             <section id="devis" className="scroll-mt-20 py-16 md:py-24">
-                <div className="max-w-6xl mx-auto px-6">
+                <div className="max-w-7xl mx-auto px-6 md:px-10">
                     <div className="bg-[#111111] border border-white/[0.08] rounded-3xl p-7 sm:p-10 md:p-14">
                         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
                             {/* Left copy */}
@@ -853,7 +853,7 @@ export default function VideoEvenementLanding() {
 
             {/* Minimal Landing Footer */}
             <footer className="border-t border-white/[0.08] py-8">
-                <div className="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
+                <div className="max-w-7xl mx-auto px-6 md:px-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
                     <a href="#top" className="relative block w-12 h-12 shrink-0">
                         <Image
                             src="/logo-white.png"
